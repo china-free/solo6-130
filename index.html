@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>油画修复师 - 隐写术之谜</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>油画修复师</h1>
+            <p class="subtitle">寻找文艺复兴画作中的隐写术密码</p>
+        </div>
+
+        <div class="main-content">
+            <div class="canvas-container">
+                <canvas id="mainCanvas"></canvas>
+                <canvas id="overlayCanvas"></canvas>
+                <div class="scan-effect" id="scanEffect"></div>
+                <div class="crosshair" id="crosshair"></div>
+            </div>
+
+            <div class="controls-panel">
+                <div class="tool-section">
+                    <h3>扫描工具</h3>
+                    <div class="tool-buttons">
+                        <button class="tool-btn active" data-tool="visible">
+                            <span class="tool-icon">👁️</span>
+                            <span>可见光</span>
+                        </button>
+                        <button class="tool-btn" data-tool="uv">
+                            <span class="tool-icon">🟣</span>
+                            <span>紫外线</span>
+                        </button>
+                        <button class="tool-btn" data-tool="ir">
+                            <span class="tool-icon">🔴</span>
+                            <span>红外线</span>
+                        </button>
+                        <button class="tool-btn" data-tool="chemical">
+                            <span class="tool-icon">🧪</span>
+                            <span>化学溶剂</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="layer-section">
+                    <h3>图层控制</h3>
+                    <div class="layer-controls">
+                        <label class="layer-checkbox">
+                            <input type="checkbox" id="layer-visible" checked>
+                            <span>表层油画</span>
+                        </label>
+                        <label class="layer-checkbox">
+                            <input type="checkbox" id="layer-sketch">
+                            <span>底稿草图</span>
+                        </label>
+                        <label class="layer-checkbox">
+                            <input type="checkbox" id="layer-hidden">
+                            <span>隐写层</span>
+                        </label>
+                        <label class="layer-checkbox">
+                            <input type="checkbox" id="layer-star">
+                            <span>星图</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="blend-section">
+                    <h3>混合模式</h3>
+                    <select id="blendMode">
+                        <option value="source-over">正常</option>
+                        <option value="multiply">正片叠底</option>
+                        <option value="screen">滤色</option>
+                        <option value="overlay">叠加</option>
+                        <option value="darken">变暗</option>
+                        <option value="lighten">变亮</option>
+                        <option value="color-dodge">颜色减淡</option>
+                        <option value="color-burn">颜色加深</option>
+                        <option value="hard-light">强光</option>
+                        <option value="soft-light">柔光</option>
+                    </select>
+                </div>
+
+                <div class="opacity-section">
+                    <h3>图层透明度</h3>
+                    <input type="range" id="opacitySlider" min="0" max="100" value="70">
+                    <span id="opacityValue">70%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-panel">
+            <div class="clues-section" id="cluesSection">
+                <h3>发现的线索</h3>
+                <div class="clues-list" id="cluesList"></div>
+            </div>
+            
+            <div class="codex-section" id="codexSection">
+                <h3>密码解读</h3>
+                <input type="text" id="codexInput" placeholder="输入发现的密码...">
+                <button id="codexSubmit">验证</button>
+                <div class="codex-result" id="codexResult"></div>
+            </div>
+
+            <div class="progress-section">
+                <h3>解密进度</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <span id="progressText">0/5 线索已发现</span>
+            </div>
+        </div>
+
+        <div class="story-panel" id="storyPanel">
+            <div class="story-content" id="storyContent">
+                <h2>欢迎来到乌菲兹修复工作室</h2>
+                <p>你是一位资深的油画修复师。这幅文艺复兴时期的画作最近被发现可能隐藏着不为人知的秘密...</p>
+                <p>使用你的工具探索画作的各个图层，寻找隐写术密码和异端符号。将发现的线索叠加分析，揭开历史的真相。</p>
+                <button id="startGame">开始探索</button>
+            </div>
+        </div>
+
+        <div class="victory-panel" id="victoryPanel">
+            <div class="victory-content">
+                <h2>🎉 恭喜你解密成功！</h2>
+                <p>你发现了隐藏在这幅画作中的完整密码，揭示了一个被遗忘的历史秘密。</p>
+                <p class="secret-text">最终密码: <span class="codex">VERITAS IN ARTE</span></p>
+                <button id="restartGame">再次探索</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
